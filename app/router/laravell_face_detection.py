@@ -11,7 +11,7 @@ router = APIRouter(prefix="/updated_recognize-face", tags=["laravell_Face_Detect
 async def recognize_face(
     file: UploadFile = File(...),
     employees: str = Form(...),
-    device_id: str = Form(...)   # ✅ accept device_id
+    # device_id: str = Form(...)   # ✅ accept device_id
 ):
 
     contents = await file.read()
