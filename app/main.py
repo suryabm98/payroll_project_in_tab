@@ -13,8 +13,34 @@ from dotenv import load_dotenv
 import os
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from app.database.database import engine
+
 
 app = FastAPI()
+
+# ===========database connection test===========
+
+@app.on_event("startup")
+async def startup_db_check():
+
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+
+        print("\n" + "=" * 60)
+        print("✅ DATABASE CONNECTED SUCCESSFULLY")
+        print("✅ FASTAPI STARTED SUCCESSFULLY")
+        print("=" * 60 + "\n")
+
+    except Exception as e:
+
+        print("\n" + "=" * 60)
+        print("❌ DATABASE CONNECTION FAILED")
+        print(f"❌ ERROR: {e}")
+        print("=" * 60 + "\n")
+
+        raise e
 
 # ✅ Load env file
 load_dotenv()

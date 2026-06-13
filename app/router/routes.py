@@ -10,7 +10,6 @@ from app.database.database import get_db
 from app.model.models import Employee, Attendance_device,Attendance_logs, DeviceType
 
 from app.database.database import engine
-print("✅ Connection DB URL:", engine.url)
 
 
 
